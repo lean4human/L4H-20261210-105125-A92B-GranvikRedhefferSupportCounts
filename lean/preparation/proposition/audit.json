@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two support-index endpoints are included. The value at size 1 is outside the conjectured list and need not match the entry.",
+      "clause": "index-domain",
+      "conclusion": "Both arguments of Matrix use the same one-based subtype, yielding the stated square matrix at each relevant index.",
+      "definitions": "The Lean subtype of the closed natural interval Icc 1 n gives exactly the specified one-based domain.",
+      "dependencies": "The index type uses the finite interval from Mathlib. The closed list uses no external existence assumption on the indices.",
+      "hypotheses": "The prose defines the family for integers n at least 2. The closed target uses only natural sizes 11 through 30.",
+      "nonvacuity": "The interval is inhabited at every listed size and contains both 1 and n, so the row and column definitions are substantive.",
+      "quantifiers": "For each size used in the statement the row and column types both contain the integers from 1 through n.",
+      "scope_and_credit": "The index range follows the archived one-based reformulation of the Granvik example and is used to express his finite list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last diagonal is zero. The first column remains permitted at the last row because 1 and n differ at all relevant sizes.",
+      "clause": "modified-matrix",
+      "conclusion": "The branches assign one if the grouped condition holds and zero otherwise, in agreement with the two cases in the manuscript.",
+      "definitions": "The Lean test groups the first-column or divisibility condition before excluding the pair of last indices.",
+      "dependencies": "The definition uses equality and natural divisibility. The precise deletion applies to the one entry with both indices equal to n.",
+      "hypotheses": "The allowed first column and the directed divisibility test use the natural values of the one-based row and column subtypes.",
+      "nonvacuity": "The definition gives a genuine zero-one matrix at every listed size. Its modified diagonal does not eliminate all permitted entries.",
+      "quantifiers": "For each fixed size the rule applies to every pair of a row index i and a column index j of the matrix.",
+      "scope_and_credit": "This is the last-diagonal Möbius variant documented in the archive. The OEIS example uses its transposed support convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal row condition includes the first and last rows. In the OEIS example at size eight the displayed support is transposed.",
+      "clause": "permutation-witness",
+      "conclusion": "The filter retains exactly the pairs attained by at least one permutation whose chosen entries are all nonzero in the zero-one matrix.",
+      "definitions": "The Lean filter ranges over ordered pairs and uses Equiv.Perm on the row and column index type to represent a determinant term.",
+      "dependencies": "The witness predicate uses a finite permutation type, the index type and the matrix entry function defined in the preceding clauses.",
+      "hypotheses": "The witness must send the first coordinate to the second and select an entry equal to one at every index. These conditions are conjunctive.",
+      "nonvacuity": "At each size at least two, swapping the first and last indices and fixing the others selects only ones, as described in the archive.",
+      "quantifiers": "For a fixed pair there exists one permutation on the common index type, and every row must satisfy the entry test for that same permutation.",
+      "scope_and_credit": "The witness expresses the contributing positions illustrated in A145110. The archive distinguishes this set from Wilf’s count of permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size eight the OEIS array has thirteen contributing positions, and transposing all positions preserves that cardinality.",
+      "clause": "distinct-support-count",
+      "conclusion": "The cardinality computes the number of distinct contributing positions. Determinant signs play no role in this count.",
+      "definitions": "The Lean function takes the cardinality of the finite set of contributing ordered pairs, whose membership is defined by an existential witness.",
+      "dependencies": "The count uses the preceding witness filter and Finset.card. It adds no external arithmetical identity or sequence assumption.",
+      "hypotheses": "Positions are counted once whenever any nonzero permutation term uses them, as specified in the frozen assumptions.",
+      "nonvacuity": "The finite filter and its cardinality are defined for every size in the conjecture. The sum of the OEIS example array checks its interpretation.",
+      "quantifiers": "One support cardinality is taken for each fixed size. Several witness permutations can certify the same pair.",
+      "scope_and_credit": "The support count is the object named by Granvik in A145110 and illustrated by his eight-by-eight example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first vector begins at index 11 and ends at index 20. The source example at index 8 adds no conjunct.",
+      "clause": "equalities-11-20",
+      "conclusion": "The first ten right-hand entries match the 2008 COMMENTS list exactly, including the conjectured value 30 at index 20.",
+      "definitions": "Each scalar a at an index is the same support cardinality and corresponds to the Lean granvikA applied to that index.",
+      "dependencies": "These equalities depend only on the preceding support cardinality. The truth or falsity of the list is handled by a separate solution.",
+      "hypotheses": "No additional condition on the indices is introduced. All ten listed sizes satisfy the size range used in the definitions.",
+      "nonvacuity": "Each term is a concrete natural number equality inside the closed proposition and has no premise that could make it vacuous.",
+      "quantifiers": "The first row gives ten fixed equalities in order for every index from 11 through 20, all joined by conjunction.",
+      "scope_and_credit": "Granvik supplied this first half of one conjecture. The later fixed TrureTuring refutation uses the displayed index-20 conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This row follows immediately after index 20 and includes the final index 30. The claim adds no assertion beyond index 30.",
+      "clause": "equalities-21-30",
+      "conclusion": "The vector entries agree with the second half of the original list, preserving the proposed 26 at 21 and 48 at 30.",
+      "definitions": "The scalar Lean expressions apply the same cardinality function to the second group of ten one-based matrix sizes.",
+      "dependencies": "The second row uses the same count as the first row, and neither the archived extensions nor the later proof are premises.",
+      "hypotheses": "All ten indices are within the stated finite conjecture range. The manuscript supplies no additional restrictions for them.",
+      "nonvacuity": "Each equality makes a concrete numerical assertion. Combining the two rows produces a single closed twenty-conjunct proposition.",
+      "quantifiers": "The second row gives ten further fixed equalities in order for every index from 21 through 30, all joined by conjunction.",
+      "scope_and_credit": "The last ten entries belong to Granvik’s same COMMENTS conjecture. Sloane’s later move records their conjectural status in the entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "62418b3624ca82c6601c07b51607ab7289aa344c980c74dc9f86f9c1588f0e20",
+  "repository": "lean4human/L4H-20261210-105125-A92B-GranvikRedhefferSupportCounts",
+  "reviewer_operation": "site-review-zGkoUAAhMFGPElBj0sXIfJkBan5H2Y4O_CJQPpzxaJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry contains one question in the form of a conjectured twenty-term list, with NAME and EXAMPLE giving its support-count context. The audited clauses cover the one-based indices, modified entries, witness permutation, distinct-position cardinality and both complete rows of proposed values. The size-eight array checks the transposed orientation and cardinality. The datum at one and the three explicitly later archive extensions are outside this closed proposition.",
+  "source_digest": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000",
+  "target_id": "proposition"
+}
