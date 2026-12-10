@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $B_n$ be the $n\\times n$ matrix with rows and columns indexed by $\\{1,\\ldots,n\\}$.",
+      "id": "index-domain",
+      "lean_fragment": "abbrev granvikIndex (n : ℕ) := ↥(Icc 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_n(i,j)=\\begin{cases}\n1 & \\text{if } (j=1 \\text{ or } i\\mid j)\\text{ and }(i,j)\\ne(n,n),\\\\\n0 & \\text{otherwise}.\n\\end{cases}",
+      "id": "modified-matrix",
+      "lean_fragment": "def granvikB (n : ℕ) : Matrix (granvikIndex n) (granvikIndex n) ℕ := fun i j =>\n  if (j.1 = 1 ∨ i.1 ∣ j.1) ∧ ¬(i.1 = n ∧ j.1 = n) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a position $(i,j)$ contributing if there is a permutation $\\sigma$ of $\\{1,\\ldots,n\\}$ with $\\sigma(i)=j$ and $B_n(k,\\sigma(k))=1$ for every $k\\in\\{1,\\ldots,n\\}$.",
+      "id": "permutation-witness",
+      "lean_fragment": "noncomputable def granvikContributingPositions (n : ℕ) : Finset (granvikIndex n × granvikIndex n) := by\n  classical\n  exact univ.filter fun p => ∃ σ : Equiv.Perm (granvikIndex n),\n    σ p.1 = p.2 ∧ ∀ k, granvikB n k (σ k) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of distinct contributing positions.",
+      "id": "distinct-support-count",
+      "lean_fragment": "noncomputable def granvikA (n : ℕ) : ℕ := (granvikContributingPositions n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(a(11),\\ldots,a(20))&=(11,23,13,18,19,25,17,29,19,30),\\\\",
+      "id": "equalities-11-20",
+      "lean_fragment": "granvikA 11 = 11 ∧ granvikA 12 = 23 ∧ granvikA 13 = 13 ∧ granvikA 14 = 18 ∧\n  granvikA 15 = 19 ∧ granvikA 16 = 25 ∧ granvikA 17 = 17 ∧ granvikA 18 = 29 ∧\n  granvikA 19 = 19 ∧ granvikA 20 = 30",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(a(21),\\ldots,a(30))&=(26,26,23,45,27,30,32,39,29,48).",
+      "id": "equalities-21-30",
+      "lean_fragment": "granvikA 21 = 26 ∧ granvikA 22 = 26 ∧\n  granvikA 23 = 23 ∧ granvikA 24 = 45 ∧ granvikA 25 = 27 ∧ granvikA 26 = 30 ∧\n  granvikA 27 = 32 ∧ granvikA 28 = 39 ∧ granvikA 29 = 29 ∧ granvikA 30 = 48",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bcc024c837a172ab34281ff384a7cb98ad2d3904",
+  "reading": {
+    "en": {
+      "contribution": "The frozen formulation records the contributing positions through permutation witnesses and states the twenty conjectured counts as one finite conjunction.",
+      "credit": "Mats Granvik proposed the list in A145110 on 21 December 2008. N. J. A. Sloane moved the conjectured terms to COMMENTS on 22 May 2014. The cited TrureTuring declaration supplies the later formal refutation.",
+      "motivation": "The support of the nonzero permutation terms reveals how divisibility constrains a modified Redheffer matrix before the determinant terms are added.",
+      "statement": "For each integer $n\\ge 2$, let $B_n$ be the $n\\times n$ matrix with rows and columns indexed by $\\{1,\\ldots,n\\}$. Define\n$$\nB_n(i,j)=\\begin{cases}\n1 & \\text{if } (j=1 \\text{ or } i\\mid j)\\text{ and }(i,j)\\ne(n,n),\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\nCall a position $(i,j)$ contributing if there is a permutation $\\sigma$ of $\\{1,\\ldots,n\\}$ with $\\sigma(i)=j$ and $B_n(k,\\sigma(k))=1$ for every $k\\in\\{1,\\ldots,n\\}$. Let $a(n)$ be the number of distinct contributing positions.\n\nIs Granvik's conjecture that the following twenty equalities hold simultaneously true?\n$$\n\\begin{aligned}\n(a(11),\\ldots,a(20))&=(11,23,13,18,19,25,17,29,19,30),\\\\\n(a(21),\\ldots,a(30))&=(26,26,23,45,27,30,32,39,29,48).\n\\end{aligned}\n$$",
+      "title": "Granvik’s conjectured Redheffer support counts for OEIS A145110"
+    },
+    "zh": {
+      "contribution": "冻结稿用置换见证定义贡献位置，再把二十个猜想值表述为一个有限合取命题。",
+      "credit": "Mats Granvik 于 2008 年 12 月 21 日在 A145110 提出这二十项猜想。N. J. A. Sloane 于 2014 年 5 月 22 日将它们移至 COMMENTS 栏。所引 TrureTuring 声明给出了后续的形式化否证。",
+      "motivation": "非零置换项的贡献位置揭示了修改后的 Redheffer 矩阵中整除关系对行列式各项的约束。",
+      "statement": "对每个整数 $n\\ge 2$，设 $B_n$ 为行、列均以 $\\{1,\\ldots,n\\}$ 为指标的 $n\\times n$ 矩阵。定义\n$$\nB_n(i,j)=\\begin{cases}\n1 & \\text{若 } (j=1 \\text{ 或 } i\\mid j)\\text{ 且 }(i,j)\\ne(n,n),\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n如果存在 $\\{1,\\ldots,n\\}$ 上的置换 $\\sigma$，使得 $\\sigma(i)=j$ 且对每个 $k\\in\\{1,\\ldots,n\\}$ 都有 $B_n(k,\\sigma(k))=1$，则称位置 $(i,j)$ 为贡献位置。记 $a(n)$ 为所有不同贡献位置的个数。\n\nGranvik 猜想以下二十个等式同时成立。这一猜想是否正确？\n$$\n\\begin{aligned}\n(a(11),\\ldots,a(20))&=(11,23,13,18,19,25,17,29,19,30),\\\\\n(a(21),\\ldots,a(30))&=(26,26,23,45,27,30,32,39,29,48).\n\\end{aligned}\n$$",
+      "title": "Granvik 关于 Redheffer 矩阵贡献位置数的猜想（OEIS A145110）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105125-A92B-GranvikRedhefferSupportCounts",
+  "review_scope": {
+    "boundary_cases": "The lower definition boundary is size two and the conjecture begins at 11 and ends at 30. The support example at eight has 13 positions. The OEIS datum at one lies outside the scope.",
+    "correspondence": {
+      "conclusion": "The target is the conjunction of the twenty original proposed equalities, with the original value 30 at index 20. The proposition can be answered by proving its negation.",
+      "correspondence": "The closed natural interval, zero-one matrix, witness filter and cardinality give the precise Lean interpretation. The source array at eight uses transposed support and has the same cardinality.",
+      "definitions": "Rows and columns are indexed from one to n. The matrix uses the first-column or directed-divisibility test and deletes the last diagonal entry. A position qualifies through a nonzero permutation term.",
+      "hypotheses": "The matrix family is described for sizes at least two. The closed proposition uses exactly the twenty fixed sizes, all in that domain, and adds no assumptions from the example.",
+      "reviewer": "site-review-zGkoUAAhMFGPElBj0sXIfJkBan5H2Y4O_CJQPpzxaJ8",
+      "scope": "This review covers the single finite conjecture in OEIS A145110. The archive’s questions about other deletions and finite posets are independent.",
+      "source_statement": "The 21 December 2008 COMMENTS entry proposes the twenty ordered values at indices 11 through 30. The NAME and worked support array at size eight identify the counted object."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. It defines the matrix, witness predicate and support cardinality directly. The separate disproof imports the pinned TrureTuring module.",
+    "domains": "Natural-number sizes and entries, the one-based finite range for rows and columns, its permutations and ordered pairs, and natural-number counts.",
+    "nonvacuity": "The closed target makes twenty numerical assertions. For every size used here the archive gives the transposition of the first and last indices as a nonzero permutation term.",
+    "preparer": "site-publication-bcc024c837a172ab34281ff384a7cb98ad2d3904",
+    "reviewer": "site-review-zGkoUAAhMFGPElBj0sXIfJkBan5H2Y4O_CJQPpzxaJ8",
+    "source_sha256": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000",
+    "target_digest": "7147763bc7f9710b16b8e8f6175e45652333e2d3cae5c79710b4896a76328a3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mats Granvik"
+    ],
+    "locator": "A145110, COMMENTS, conjecture dated 21 December 2008. NAME and EXAMPLE (the array for a(8)) specify the support-count interpretation.",
+    "path": "README.md",
+    "prior_credit": "Mats Granvik proposed the twenty values on 21 December 2008. N. J. A. Sloane moved the conjectured values into the COMMENTS field on 22 May 2014. The cited TrureTuring theorem result refutes the full list by proving a(20)=31, whereas the conjectured twentieth-index value is 30.",
+    "revision": "bcc024c837a172ab34281ff384a7cb98ad2d3904",
+    "sha256": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000"
+  },
+  "source_digest": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000",
+  "sources": {
+    "README.md": {
+      "sha256": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nabbrev granvikIndex (n : ℕ) := ↥(Icc 1 n)\n\ndef granvikB (n : ℕ) : Matrix (granvikIndex n) (granvikIndex n) ℕ := fun i j =>\n  if (j.1 = 1 ∨ i.1 ∣ j.1) ∧ ¬(i.1 = n ∧ j.1 = n) then 1 else 0\n\nnoncomputable def granvikContributingPositions (n : ℕ) : Finset (granvikIndex n × granvikIndex n) := by\n  classical\n  exact univ.filter fun p => ∃ σ : Equiv.Perm (granvikIndex n),\n    σ p.1 = p.2 ∧ ∀ k, granvikB n k (σ k) = 1\n\nnoncomputable def granvikA (n : ℕ) : ℕ := (granvikContributingPositions n).card\n\ndef wishpool_target_prop : Prop :=\n  granvikA 11 = 11 ∧ granvikA 12 = 23 ∧ granvikA 13 = 13 ∧ granvikA 14 = 18 ∧\n  granvikA 15 = 19 ∧ granvikA 16 = 25 ∧ granvikA 17 = 17 ∧ granvikA 18 = 29 ∧\n  granvikA 19 = 19 ∧ granvikA 20 = 30 ∧ granvikA 21 = 26 ∧ granvikA 22 = 26 ∧\n  granvikA 23 = 23 ∧ granvikA 24 = 45 ∧ granvikA 25 = 27 ∧ granvikA 26 = 30 ∧\n  granvikA 27 = 32 ∧ granvikA 28 = 39 ∧ granvikA 29 = 29 ∧ granvikA 30 = 48\n",
+    "state": "preparing",
+    "target_digest": "7147763bc7f9710b16b8e8f6175e45652333e2d3cae5c79710b4896a76328a3b"
+  },
+  "target_id": "proposition"
+}
