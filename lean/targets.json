@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105125-A92B-GranvikRedhefferSupportCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $B_n$ be the $n\\times n$ matrix with rows and columns indexed by $\\{1,\\ldots,n\\}$. Define\n$$\nB_n(i,j)=\\begin{cases}\n1 & \\text{if } (j=1 \\text{ or } i\\mid j)\\text{ and }(i,j)\\ne(n,n),\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\nCall a position $(i,j)$ contributing if there is a permutation $\\sigma$ of $\\{1,\\ldots,n\\}$ with $\\sigma(i)=j$ and $B_n(k,\\sigma(k))=1$ for every $k\\in\\{1,\\ldots,n\\}$. Let $a(n)$ be the number of distinct contributing positions.\n\nIs Granvik's conjecture that the following twenty equalities hold simultaneously true?\n$$\n\\begin{aligned}\n(a(11),\\ldots,a(20))&=(11,23,13,18,19,25,17,29,19,30),\\\\\n(a(21),\\ldots,a(30))&=(26,26,23,45,27,30,32,39,29,48).\n\\end{aligned}\n$$",
+          "title": "Granvik’s conjectured Redheffer support counts for OEIS A145110",
+          "value": "The conjecture concerns the distinct matrix positions occurring in nonzero terms of the modified Redheffer determinant. Their count captures the divisibility structure of these terms and the resulting union of their supports."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，设 $B_n$ 为行、列均以 $\\{1,\\ldots,n\\}$ 为指标的 $n\\times n$ 矩阵。定义\n$$\nB_n(i,j)=\\begin{cases}\n1 & \\text{若 } (j=1 \\text{ 或 } i\\mid j)\\text{ 且 }(i,j)\\ne(n,n),\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n如果存在 $\\{1,\\ldots,n\\}$ 上的置换 $\\sigma$，使得 $\\sigma(i)=j$ 且对每个 $k\\in\\{1,\\ldots,n\\}$ 都有 $B_n(k,\\sigma(k))=1$，则称位置 $(i,j)$ 为贡献位置。记 $a(n)$ 为所有不同贡献位置的个数。\n\nGranvik 猜想以下二十个等式同时成立。这一猜想是否正确？\n$$\n\\begin{aligned}\n(a(11),\\ldots,a(20))&=(11,23,13,18,19,25,17,29,19,30),\\\\\n(a(21),\\ldots,a(30))&=(26,26,23,45,27,30,32,39,29,48).\n\\end{aligned}\n$$",
+          "title": "Granvik 关于 Redheffer 矩阵贡献位置数的猜想（OEIS A145110）",
+          "value": "该猜想研究修改后的 Redheffer 行列式非零置换项中出现的不同矩阵位置数，反映了各项的整除结构及其支撑集之并。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mats Granvik"
+        ],
+        "locator": "A145110, COMMENTS, conjecture dated 21 December 2008. NAME and EXAMPLE (the array for a(8)) specify the support-count interpretation.",
+        "path": "README.md",
+        "prior_credit": "Mats Granvik proposed the twenty values on 21 December 2008. N. J. A. Sloane moved the conjectured values into the COMMENTS field on 22 May 2014. The cited TrureTuring theorem result refutes the full list by proving a(20)=31, whereas the conjectured twentieth-index value is 30.",
+        "revision": "bcc024c837a172ab34281ff384a7cb98ad2d3904",
+        "sha256": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000"
+      },
+      "state": "preparing",
+      "target_digest": "7147763bc7f9710b16b8e8f6175e45652333e2d3cae5c79710b4896a76328a3b"
+    }
+  }
 }
