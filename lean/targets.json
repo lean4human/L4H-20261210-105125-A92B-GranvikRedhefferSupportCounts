@@ -24,6 +24,30 @@
           "value": "该猜想研究修改后的 Redheffer 行列式非零置换项中出现的不同矩阵位置数，反映了各项的整除结构及其支撑集之并。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower definition boundary is size two and the conjecture begins at 11 and ends at 30. The support example at eight has 13 positions. The OEIS datum at one lies outside the scope.",
+        "correspondence": {
+          "conclusion": "The target is the conjunction of the twenty original proposed equalities, with the original value 30 at index 20. The proposition can be answered by proving its negation.",
+          "correspondence": "The closed natural interval, zero-one matrix, witness filter and cardinality give the precise Lean interpretation. The source array at eight uses transposed support and has the same cardinality.",
+          "definitions": "Rows and columns are indexed from one to n. The matrix uses the first-column or directed-divisibility test and deletes the last diagonal entry. A position qualifies through a nonzero permutation term.",
+          "hypotheses": "The matrix family is described for sizes at least two. The closed proposition uses exactly the twenty fixed sizes, all in that domain, and adds no assumptions from the example.",
+          "reviewer": "site-review-zGkoUAAhMFGPElBj0sXIfJkBan5H2Y4O_CJQPpzxaJ8",
+          "scope": "This review covers the single finite conjecture in OEIS A145110. The archive’s questions about other deletions and finite posets are independent.",
+          "source_statement": "The 21 December 2008 COMMENTS entry proposes the twenty ordered values at indices 11 through 30. The NAME and worked support array at size eight identify the counted object."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib. It defines the matrix, witness predicate and support cardinality directly. The separate disproof imports the pinned TrureTuring module.",
+        "domains": "Natural-number sizes and entries, the one-based finite range for rows and columns, its permutations and ordered pairs, and natural-number counts.",
+        "evidence": {
+          "audit_sha256": "2e710ca8bc634628d296cd9433b6fd4542596943e2b239c95fabf89c7c5cb2ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "62418b3624ca82c6601c07b51607ab7289aa344c980c74dc9f86f9c1588f0e20"
+        },
+        "nonvacuity": "The closed target makes twenty numerical assertions. For every size used here the archive gives the transposition of the first and last indices as a nonzero permutation term.",
+        "preparer": "site-publication-bcc024c837a172ab34281ff384a7cb98ad2d3904",
+        "reviewer": "site-review-zGkoUAAhMFGPElBj0sXIfJkBan5H2Y4O_CJQPpzxaJ8",
+        "source_sha256": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000",
+        "target_digest": "7147763bc7f9710b16b8e8f6175e45652333e2d3cae5c79710b4896a76328a3b"
+      },
       "source": {
         "authors": [
           "Mats Granvik"
@@ -34,7 +58,7 @@
         "revision": "bcc024c837a172ab34281ff384a7cb98ad2d3904",
         "sha256": "57d2c2485c1baebdc0e0e2e552b5f968cd63cc3231e9b2474a9befdb06b94000"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7147763bc7f9710b16b8e8f6175e45652333e2d3cae5c79710b4896a76328a3b"
     }
   }
